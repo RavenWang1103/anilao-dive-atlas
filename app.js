@@ -1,0 +1,69 @@
+const places = [
+ {id:1,name:'Twin Rocks',alias:'Twin Rocks Marine Sanctuary',lat:13.690264,lng:120.889485,depth:'5–18m',current:'中等',level:'beginner',life:'杰克风暴、海狼、鬼面鱼；海蛞蝓微距拍摄。',tags:['杰克鱼群','微距','海蛞蝓'],source:'https://mail.michaelmcfadyenscuba.info/viewpage.php?page_id=1043',sourceName:'Michael McFadyen · 潜水记录',direction:'left'},
+ {id:2,name:'Darilaut',alias:'Dari Laut / Daryl Laut',lat:13.678944,lng:120.840972,depth:'5–27m',current:'几乎没有',level:'beginner',life:'70 年代水上赌场沉船残骸；黄鱼风暴，稀有海兔。',tags:['沉船','黄鱼风暴','海兔'],source:'https://michaelmcfadyenscuba.info/viewpage.php?page_id=1038',sourceName:'Michael McFadyen · 潜水记录',direction:'right'},
+ {id:3,name:'Pier',alias:'Anilao Pier / Anilao Port Pier',lat:13.76080036,lng:120.92600250,depth:'3–8m',current:'几乎没有',level:'beginner',life:'世界闻名夜潜潜水点；毛蛙常驻，毯子章鱼遍地走。',tags:['夜潜','毛蛙','章鱼'],source:'https://www.scubaspotadvisor.com/en/diving-spots/philippines/mabini/anilao-port-pier-4742',sourceName:'Scuba Spot Advisor',direction:'left'},
+ {id:4,name:'Bubbles',alias:'Mainit Bubbles / Bubble Springs',lat:13.6887,lng:120.899313,depth:'8–22m',current:'较小',level:'beginner',life:'水下火山温泉；海兔种类极为丰富。',tags:['温泉气泡','海兔','微距'],source:'https://michaelmcfadyenscuba.info/viewpage.php?page_id=1047',sourceName:'Michael McFadyen · 潜水记录',direction:'right'},
+ {id:5,name:"Arthur's Rock",alias:"Arthur's Rock / Arthur's Reef",lat:13.7078,lng:120.8748,depth:'5–25m',current:'较小',level:'beginner',life:'健康的软珊瑚结构群；微距生物繁育核心区。',tags:['软珊瑚','微距'],source:'https://www.divers.world/divesite/anilao-mabini-peninsula/arthurs-rock/',sourceName:'Divers World',direction:'left'},
+ {id:6,name:'Dive and Tek',alias:'原表名称 · 常见写法 Dive and Trek / Dive & Trek',lat:13.8034,lng:120.9116,depth:'5–25m',current:'几乎没有',level:'beginner',life:'全年稳定杰克风暴；超级大海扇、海柱、海底山丘峭壁。',tags:['杰克鱼群','海扇','峭壁'],source:'https://api.coralreefdiagnostics.com/site-pages/philippines-anilao-dive-and-trek.html',sourceName:'Coral Reef Diagnostics · 同名调查站参考坐标',direction:'left'},
+ {id:7,name:'Mainit',alias:'Mainit Point / Mainit Corner',lat:13.6823,lng:120.8932,depth:'5–30m+',current:'强流',level:'intermediate',life:'炮弹鱼风暴，远洋大鱼出没；砾礁、海柱、彩色硬珊瑚。',tags:['炮弹鱼','远洋大鱼','硬珊瑚'],source:'https://www.divers.world/divesite/anilao-mabini-peninsula/mainit-point/',sourceName:'Divers World',direction:'bottom'},
+ {id:8,name:'Sepok Wall',alias:'Sepoc Wall / Sepok Wall',lat:13.688100,lng:120.827133,depth:'5–30m',current:'中等 / 强流',level:'intermediate',life:'全景峭壁；遍布彩色软珊瑚与豆丁海马。',tags:['峭壁','软珊瑚','豆丁海马'],source:'https://www.waypointsdotph.com/detail_gen.php?wpt=sepokw',sourceName:'Waypoints.ph',direction:'left'},
+ {id:9,name:'Koala',alias:'Koala',lat:13.716221,lng:120.871789,depth:'10–28m',current:'中等',level:'intermediate',life:'海葵虾出没；软珊瑚如地毯般铺满海底。',tags:['海葵虾','软珊瑚'],source:'https://mail.michaelmcfadyenscuba.info/viewpage.php?page_id=1108',sourceName:'Michael McFadyen · 潜水记录',direction:'left'},
+ {id:10,name:'Sombrero Island',alias:'Sombrero Island',lat:13.69830,lng:120.82796,depth:'5–35m+',current:'强流 / 多变',level:'advanced',life:'深海峭壁群、珊瑚群；海狼风暴、海龟筑巢洄游通道。',tags:['珊瑚群','海狼风暴','海龟'],source:'https://thescubadirectory.com/divesiteprofile/Sombrero-Island-Anilao-Philippines-Dive-Site',sourceName:'The Scuba Directory',direction:'left'},
+ {id:11,name:'Bahura',alias:'Bahura / Bahura Wall · 名称及范围待当地确认',lat:13.694817,lng:120.842317,depth:'15–40m',current:'极强',level:'advanced',life:'进阶深海山脊地形；远洋大货活动频繁。',tags:['海山','远洋鱼类'],source:'https://diveselect.com/dive-spot/bahura-wall',sourceName:'Dive Select · Bahura Wall',positionNote:'以 Bahura Wall 公开坐标作为示意；Bahura 名称可能指不同礁区，准确范围待当地潜导确认。',direction:'right'},
+ {id:12,name:'Mapating',alias:'Mapating Rock',lat:13.6759,lng:120.8135,depth:'15–40m+',current:'无遮拦外海强流',level:'advanced',life:'黑鳍鲨、白鳍鲨、鲸鲨（偶尔）；深海礁石开阔平坦地形。',tags:['鲨鱼','开阔礁石'],source:'https://www.divers.world/divesite/anilao-mabini-peninsula/mapating-rock/',sourceName:'Divers World',direction:'left'},
+ {id:'altamare',hotel:true,name:'Altamare Dive & Leisure Resort Anilao',short:'Altamare',alias:'住宿参考 · San Teodoro',lat:13.70529,lng:120.87930,address:'Barangay San Teodoro, Anilao, Mabini, Batangas',source:'https://www.gites.fr/gites_altamare-dive-and-leisure-resort-anilao_batangas_h2413527_en.htm',sourceName:'Gites.fr · 酒店公开坐标',direction:'right'},
+ {id:'cilex',hotel:true,name:'Cilex Hotel and Dive',short:'Cilex',alias:'住宿参考 · Bagalangit',lat:13.725878,lng:120.883621,address:'Blk 8, Sitio Look, Brgy. Bagalangit, Mabini, Batangas',source:'https://www.chiangdao.com/hotels4/asiahotels/philippineshotels/batangashotels/cilexdivinghotel.htm',sourceName:'Chiangdao · 酒店页面地图坐标',direction:'right'}
+];
+const levels={beginner:'初学者',intermediate:'中级',advanced:'高级'},experience={beginner:'0–30 潜',intermediate:'30–70 潜',advanced:'70 潜以上'};
+const $=id=>document.getElementById(id);let level='all',selected=null,map,visible=[],base,markers=new Map();
+const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(window.L){
+ map=L.map('map',{zoomControl:false,minZoom:10,maxZoom:18,zoomSnap:.25}).setView([13.739,120.867],12.5);
+ L.control.zoom({position:'bottomright'}).addTo(map);L.control.scale({position:'bottomleft',imperial:false}).addTo(map);
+ const satellite=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics, GIS User Community'});
+ const street=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'});
+ [satellite,street].forEach(layer=>{let failures=0;layer.on('tileerror',()=>{if(map.hasLayer(layer)&&++failures>=3)$('mapError').hidden=false;});layer.on('tileload',()=>{if(map.hasLayer(layer))$('mapError').hidden=true;failures=0;});});
+ base=satellite.addTo(map);
+ function setLayer(next,name){if(base===next)return;map.removeLayer(base);base=next.addTo(map);$('mapError').hidden=true;['satellite','street'].forEach(id=>{$(id).classList.toggle('active',id===name);$(id).setAttribute('aria-pressed',id===name);});}
+ $('satellite').onclick=()=>setLayer(satellite,'satellite');$('street').onclick=()=>setLayer(street,'street');
+ for(const p of places){const marker=L.marker([p.lat,p.lng],{title:p.name,alt:p.name,icon:L.divIcon({className:'marker-shell',html:`<span class="pin ${p.hotel?'hotel-pin':''}">${p.hotel?'⌂':p.id}</span>`,iconSize:[26,26],iconAnchor:[13,13]}),zIndexOffset:p.hotel?100:0});marker.bindTooltip(escapeHTML(p.name),{permanent:true,direction:p.direction||'right',offset:p.direction==='bottom'?[0,11]:p.direction==='left'?[-14,0]:[14,0],className:`place-label ${p.hotel?'hotel-label':''}`,interactive:true});marker.on('click',()=>selectPlace(p.id));marker.on('tooltipopen',()=>{const el=marker.getTooltip()?.getElement();if(el)el.onclick=()=>selectPlace(p.id);});markers.set(p.id,marker);}
+}else{$('mapError').hidden=false;$('mapError').textContent='地图组件加载失败，请刷新页面。你仍可从列表查看全部地点。';}
+function filtered(){const q=$('search').value.trim().toLowerCase();return places.filter(p=>(!p.hotel||$('hotelToggle').checked)&&(p.hotel||level==='all'||p.level===level)&&[p.name,p.alias,p.life,p.address,...(p.tags||[])].filter(Boolean).join(' ').toLowerCase().includes(q));}
+function render(){visible=filtered();$('count').textContent=`${visible.length} 个地点`;$('list').innerHTML=visible.length?visible.map(p=>`<button class="place ${p.hotel?'hotel':''} ${selected===p.id?'selected':''}" data-id="${p.id}" aria-label="查看 ${escapeHTML(p.name)} 详情"><span class="num">${p.hotel?'⌂':String(p.id).padStart(2,'0')}</span><span><strong>${escapeHTML(p.name)}</strong><small>${p.hotel?p.alias:p.depth+' · '+p.current}</small></span>${p.hotel?'':`<span class="row-badge">${levels[p.level]}</span>`}</button>`).join(''):'<div class="empty">没有找到匹配地点<br><br>试试其他名称，或切回「全部」</div>';
+ $('list').querySelectorAll('.place').forEach(btn=>btn.onclick=()=>selectPlace(places.find(p=>String(p.id)===btn.dataset.id).id));
+ if(map)for(const p of places){const m=markers.get(p.id);if(visible.includes(p)){if(!map.hasLayer(m))m.addTo(map);if($('labelToggle').checked)m.openTooltip();else m.closeTooltip();m.getElement()?.classList.toggle('selected',p.id===selected);}else if(map.hasLayer(m))map.removeLayer(m);}
+ if(selected!==null&&!visible.some(p=>p.id===selected))closeDetail();
+}
+function fitAll(){if(map&&visible.length)map.fitBounds(L.latLngBounds(visible.map(p=>[p.lat,p.lng])),{paddingTopLeft:[135,60],paddingBottomRight:[200,75],maxZoom:14,animate:true});}
+function fitResponsive(){if(map&&visible.length){const mobile=window.innerWidth<=700;map.fitBounds(L.latLngBounds(visible.map(p=>[p.lat,p.lng])),{paddingTopLeft:mobile?[45,55]:[150,65],paddingBottomRight:mobile?[55,70]:[220,80],maxZoom:14,animate:false});}}
+function selectPlace(id){const p=places.find(x=>x.id===id);if(!p)return;selected=p.id;render();$('detail').hidden=false;
+ const coordinateNote=p.hotel?'':'参考点位 · 非精确入水点';
+ $('detail').innerHTML=`<div class="detail-head ${p.hotel?'hotel-head':''}"><button class="close" id="closeDetail" aria-label="关闭地点详情">×</button><div class="eyebrow">${p.hotel?'YOUR STAY · 住宿':'DIVE SITE · 潜点 '+String(p.id).padStart(2,'0')}</div><h2>${escapeHTML(p.name)}</h2><div class="alias">${escapeHTML(p.alias)}</div></div><div class="detail-body">${p.hotel?`<h3>地址</h3><p style="font-size:15px;line-height:1.8;margin-top:6px">${escapeHTML(p.address)}</p>`:`<div class="metrics"><div class="metric"><label>平均深度</label><b>${p.depth}</b></div><div class="metric"><label>洋流情况</label><b style="font-size:${p.current.length>7?'16':'19'}px">${p.current}</b></div><div class="metric full"><label>建议潜水员水平 · 按原表</label><span class="level-pill ${p.level}">${levels[p.level]} · ${experience[p.level]}</span></div></div><div class="life"><h3>可以看什么？</h3><p>${escapeHTML(p.life)}</p><div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>`}<p class="coords">${p.lat.toFixed(5)}° N · ${p.lng.toFixed(5)}° E</p>${coordinateNote?`<p class="note">${coordinateNote}${p.positionNote?'<br>'+escapeHTML(p.positionNote):''}</p>`:''}<a class="source" target="_blank" rel="noopener" href="${p.source}">位置来源：${p.sourceName}</a>${p.hotel?`<a class="primary" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+' Mabini Batangas')}" target="_blank" rel="noopener">在 Google 地图查看酒店</a>`:''}</div>`;
+ $('closeDetail').onclick=closeDetail;
+ if(map){const zoom=Math.max(map.getZoom(),14);map.setView([p.lat,p.lng],zoom,{animate:false});if(window.innerWidth>700)map.panBy([170,0],{animate:true});}
+ if(window.innerWidth<=700)document.querySelector('.map-area').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeDetail(){selected=null;$('detail').hidden=true;$('list').querySelectorAll('.selected').forEach(el=>el.classList.remove('selected'));markers.forEach(m=>m.getElement()?.classList.remove('selected'));}
+document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{level=b.dataset.level;document.querySelectorAll('[data-level]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b);});render();fitResponsive();});
+let searchTimer;$('search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{render();if(visible.length)fitResponsive();},150);});
+ $('hotelToggle').onchange=()=>{render();fitResponsive();};$('labelToggle').onchange=()=>{render();arrangeLabels();};$('fit').onclick=()=>{closeDetail();fitResponsive();};
+ $('aboutButton').onclick=()=>$('about').showModal();$('closeAbout').onclick=$('doneAbout').onclick=()=>$('about').close();$('about').onclick=e=>{if(e.target===$('about')){const r=$('about').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('about').close();}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail();});
+let labelLines;
+function arrangeLabels(){
+ if(!map)return;if(!labelLines)labelLines=L.layerGroup().addTo(map);labelLines.clearLayers();if(!$('labelToggle').checked)return;
+ const size=map.getSize(),boxes=[],pad=5;
+ const overlap=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));
+ const points=visible.map(p=>({p,pt:map.latLngToContainerPoint([p.lat,p.lng])})).filter(x=>x.pt.x>0&&x.pt.x<size.x&&x.pt.y>0&&x.pt.y<size.y).sort((a,b)=>(Number(b.p.hotel||false)-Number(a.p.hotel||false))||a.pt.y-b.pt.y);
+ for(const {p,pt} of points){const t=markers.get(p.id).getTooltip(),el=t?.getElement();if(!el)continue;const w=el.offsetWidth,h=el.offsetHeight;let best=null;
+  for(const dy of [0,-26,26,-52,52,-78,78,-104,104])for(const dir of [p.direction==='left'?'left':'right',p.direction==='left'?'right':'left']){
+   const x=dir==='right'?pt.x+20:pt.x-20-w,y=pt.y+dy-h/2,b={x:x-pad,y:y-pad,w:w+pad*2,h:h+pad*2};
+   const out=Math.max(0,6-x)+Math.max(0,x+w-size.x+6)+Math.max(0,53-y)+Math.max(0,y+h-size.y+45);
+   const collisions=boxes.reduce((n,o)=>n+overlap(b,o),0)+points.reduce((n,o)=>n+overlap(b,{x:o.pt.x-12,y:o.pt.y-12,w:24,h:24}),0);
+   const score=out*10000+collisions*100+Math.abs(dy)+(dir===p.direction?0:8);
+   if(!best||score<best.score)best={x,y,w,h,b,dir,dy,score};
+  }
+  if(best){boxes.push(best.b);t.options.direction=best.dir;t.options.offset=L.point(best.dir==='right'?14:-14,best.dy);t.update();if(Math.abs(best.dy)>5){const end=L.point(best.dir==='right'?best.x:best.x+w,best.y+h/2);L.polyline([[p.lat,p.lng],map.containerPointToLatLng(end)],{color:p.hotel?'#ffd659':'#dce9e9',weight:1,opacity:.7,interactive:false}).addTo(labelLines);}}
+ }
+}
+render();if(map){map.on('moveend',arrangeLabels);fitResponsive();new ResizeObserver(()=>{map.invalidateSize();if(selected===null)fitResponsive();arrangeLabels();}).observe($('map'));}
